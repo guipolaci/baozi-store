@@ -11,7 +11,11 @@ import com.baozi.store.repository.CustomerRepository;
 import com.baozi.store.repository.OrderRepository;
 import com.baozi.store.repository.ProductRepository;
 
-// REGRAS DE NEGOCIOS DE PEDIDOS
+/**
+ * Service responsavel pelas regras de negocios dos pedidos
+ * 
+ * Obtém as informações do banco de dados pelo customerRepository, orderRepository, productRepository
+ */
 @Service
 public class OrderService {
 
@@ -28,14 +32,14 @@ public class OrderService {
     }
 
     public Order create(Order order) {
-        // Os dois ids são obrigatórios (400)
+
         if (order.getClienteId() == null || order.getProdutoId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "clienteId and produtoId are required");
         }
         if (order.getQuantidade() == null || order.getQuantidade() <= 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "quantidade must be greater than zero");
         }
-        // O cliente e o produto precisam existir (404)
+
         if (!customerRepository.existsById(order.getClienteId())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found");
         }

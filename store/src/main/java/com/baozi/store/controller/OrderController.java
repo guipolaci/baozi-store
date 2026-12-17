@@ -15,7 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.baozi.store.model.Order;
 import com.baozi.store.service.OrderService;
 
-// RECEBE REQUISIÇÕES DE PEDIDOS PELA ROTA /orders
+/**
+ * Controller responsável por receber e processar requisições HTTP
+ * relacionadas aos pedidos.
+ * 
+ * Encaminha as operações para camada de serviço (orderService)
+ */
 @RestController
 @RequestMapping("/orders")
 public class OrderController {

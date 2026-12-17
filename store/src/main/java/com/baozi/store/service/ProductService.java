@@ -10,26 +10,28 @@ import com.baozi.store.model.Product;
 import com.baozi.store.repository.OrderRepository;
 import com.baozi.store.repository.ProductRepository;
 
-// REGRAS DE NEGOCIOS DE PRODUTO
+/**
+ * Service responsavel pelas regras de negocios do produto
+ * 
+ * Obtém as informações do banco de dados pelo productRepository, orderRepository
+ */
 @Service
 public class ProductService {
 
     private final ProductRepository productRepository;
     private final OrderRepository orderRepository;
 
-    // Injeção de dependência: o Spring entrega os repositories prontos
     public ProductService(ProductRepository productRepository, OrderRepository orderRepository) {
         this.productRepository = productRepository;
         this.orderRepository = orderRepository;
     }
 
     public Product create(Product product) {
-        product.setId(null); // garante um registro novo; o banco gera o id
+        product.setId(null); 
         return productRepository.save(product);
     }
 
     public Product findById(Long id) {
-        // Se não encontrar, a API responde 404
         return productRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
     }
@@ -39,8 +41,7 @@ public class ProductService {
     }
 
     public void delete(Long id) {
-        Product product = findById(id); // 404 se não existir
-        // Não apaga se houver pedido ligado a este produto (409)
+        Product product = findById(id); 
         if (orderRepository.existsByProdutoId(id)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Product has orders");
         }

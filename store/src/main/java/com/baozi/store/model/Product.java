@@ -8,7 +8,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// TABELA PRODUTOS, REPRESENTANDO PRODUTO VENDIDO PELA LOJA
+/**
+ * Tabela no banco de dados para armazenar as informações dos produtos
+ */
 @Entity
 @Table(name = "products")
 public class Product {

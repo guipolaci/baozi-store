@@ -6,7 +6,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// TABELA ORDERS PARA OS PEDIDOS
+/**
+ * Tabela no banco de dados para armazenar as informações dos pedidos
+ */
 @Entity
 @Table(name = "orders")
 public class Order {

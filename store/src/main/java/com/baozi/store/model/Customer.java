@@ -8,7 +8,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// TABELA CLIENTES
+/**
+ * Tabela no banco de dados para armazenar as informações do cliente
+ */
 @Entity
 @Table(name = "customers")
 public class Customer {

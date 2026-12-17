@@ -10,7 +10,11 @@ import com.baozi.store.model.Customer;
 import com.baozi.store.repository.CustomerRepository;
 import com.baozi.store.repository.OrderRepository;
 
-// REGRAS DE NEGOCIOS DO CLIENTE
+/**
+ * Service responsavel pelas regras de negocios do cliente
+ * 
+ * Obtém as informações do banco de dados pelo customerRepository, orderRepository
+ */
 @Service
 public class CustomerService {
 
@@ -38,7 +42,6 @@ public class CustomerService {
 
     public void delete(Long id) {
         Customer customer = findById(id);
-        // Não apaga se houver pedido ligado a este cliente (409)
         if (orderRepository.existsByClienteId(id)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Customer has orders");
         }

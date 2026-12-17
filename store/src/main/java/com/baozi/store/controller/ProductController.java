@@ -15,7 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.baozi.store.model.Product;
 import com.baozi.store.service.ProductService;
 
-// RECEBE AS REQUISIÇÕES HTTPS A PARTIR DA ROTA /PRODUCTS
+/**
+ * Controller responsável por receber e processar requisições HTTP
+ * relacionadas aos produtos.
+ * 
+ * Encaminha as operações para camada de serviço (productService)
+ */
 @RestController
 @RequestMapping("/products")
 public class ProductController {

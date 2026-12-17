@@ -15,7 +15,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.baozi.store.model.Customer;
 import com.baozi.store.service.CustomerService;
 
-// RECEBE REQUISIÇÕES DO CLIENTE PELA ROTA /customers
+/**
+ * Controller responsável por receber e processar requisições HTTP
+ * relacionadas aos clientes.
+ * 
+ * Encaminha as operações para camada de serviço (customerService)
+ */
 @RestController
 @RequestMapping("/customers")
 public class CustomerController {
